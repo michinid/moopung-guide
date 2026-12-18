@@ -5,13 +5,13 @@
 @font-face{font-family:Galmuri11;font-weight:400;font-display:swap;src:url("fonts/Galmuri11.woff2") format("woff2")}
 @font-face{font-family:Galmuri11;font-weight:700;font-display:swap;src:url("fonts/Galmuri11-Bold.woff2") format("woff2")}
 /* 구조: 고정 유리 헤더(검색) 아래로 내용이 지나간다. 대문은 주제 목록 + 기종 격자, 목록은 접히는 행. 강조색 하나, 상태색 둘. */
-:root{color-scheme:dark;--bg:#0d0c0b;--panel:rgba(255,255,255,.045);--hover:rgba(255,255,255,.085);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.2);--t1:#f4f5f7;--t2:#a9afba;--t3:#747b87;--ac:#e8392f;--ac2:#ffcc1a;--acbg:rgba(255,204,26,.13);--ok:#3ecf8e;--warn:#ffcc1a;--r:16px;--hd:64px;--font:Galmuri11,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+:root{color-scheme:dark;--bg:#2b1110;--panel:rgba(255,255,255,.06);--hover:rgba(255,255,255,.11);--line:rgba(255,220,200,.13);--line2:rgba(255,220,200,.28);--t1:#fff6ee;--t2:#d9bdb4;--t3:#a8857c;--ac:#ff4a3a;--ac2:#ffcc1a;--acbg:rgba(255,204,26,.13);--ok:#3ecf8e;--warn:#ffcc1a;--r:16px;--hd:64px;--font:Galmuri11,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:16.5px}
 body{margin:0;background:var(--bg);color:var(--t1);font:1rem/1.6 var(--font);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-.glass{background:rgba(15,14,13,.66);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+.glass{background:rgba(43,17,16,.7);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
 .num{font-variant-numeric:tabular-nums}
 /* 헤더 */
 .hd{position:sticky;top:0;z-index:10;height:var(--hd);border-bottom:1px solid var(--line)}
@@ -20,8 +20,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .logo::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--ac);box-shadow:5px 5px 0 var(--ac2);margin-right:5px}
 .search{position:relative;flex:1;min-width:0}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--t3);pointer-events:none}
-#q{width:100%;height:44px;padding:0 40px 0 40px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.07);font-size:1rem}
-#q::placeholder{color:var(--t3)}#q:focus{outline:none;border-color:var(--ac2);background:rgba(255,255,255,.1)}
+#q{width:100%;height:44px;padding:0 40px 0 40px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.22);font-size:1rem}
+#q::placeholder{color:var(--t3)}#q:focus{outline:none;border-color:var(--ac2);background:rgba(0,0,0,.3)}
 #q::-webkit-search-cancel-button{display:none}
 #clr{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:var(--t2);font-size:1.25rem;display:none}
 main{padding-bottom:80px}
@@ -73,7 +73,7 @@ h1,h2,h3,p{margin:0}
 .bd{font-size:.72rem;font-weight:700;line-height:1;padding:4px 7px;border-radius:6px}
 .bd.구식{color:var(--warn);background:rgba(255,204,26,.13)}.bd.불확실{color:var(--t2);background:rgba(255,255,255,.1)}
 .ib{display:none;padding:2px 16px 18px}
-.it.open{background:rgba(255,255,255,.035)}
+.it.open{background:rgba(0,0,0,.18)}
 .it.open .ib{display:block}.it.open .cv{transform:rotate(90deg)}.it.open .ih b{color:var(--ac2)}
 .ib dl{margin:0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px 10px;max-width:72ch}
 .ib dt{color:var(--t3);font-size:.8rem;font-weight:700;padding-top:2px}
@@ -81,7 +81,7 @@ h1,h2,h3,p{margin:0}
 .ib dd.c{color:var(--t2)}
 .note{margin-top:12px;font-size:.84rem;color:var(--warn)}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
-.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--ac);color:#fff;font-size:.88rem;font-weight:700;text-decoration:none}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--ac2);color:#2b1110;font-size:.88rem;font-weight:700;text-decoration:none}
 .btn.o{background:none;border:1px solid var(--line2);color:var(--t1);font-weight:700}
 .btn:hover{filter:brightness(1.1)}
 .more{width:100%;height:48px;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--t2)}
