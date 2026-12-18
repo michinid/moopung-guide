@@ -5,13 +5,13 @@
 @font-face{font-family:NeoDGM;font-weight:400;font-display:swap;src:url("fonts/neodgm.woff2") format("woff2")}
 @font-face{font-family:Galmuri14;font-weight:400;font-display:swap;src:url("fonts/Galmuri14.woff2") format("woff2")}
 /* 구조: 고정 유리 헤더(검색) 아래로 내용이 지나간다. 대문은 주제 목록 + 기종 격자, 목록은 접히는 행. 강조색 하나, 상태색 둘. */
-:root{color-scheme:dark;--bg:#170b0a;--panel:rgba(255,255,255,.06);--hover:rgba(255,255,255,.11);--line:rgba(255,220,200,.13);--line2:rgba(255,220,200,.28);--t1:#fff6ee;--t2:#d9bdb4;--t3:#a8857c;--ac:#ff4a3a;--ac2:#ffcc1a;--acbg:rgba(255,204,26,.13);--ok:#3ecf8e;--warn:#ffcc1a;--r:16px;--hd:64px;--disp:NeoDGM,Galmuri14,system-ui,sans-serif;--font:Galmuri14,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+:root{color-scheme:dark;--bg:#202124;--panel:#2a2b2f;--hover:#34363b;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.24);--t1:#f3f3f4;--t2:#b6b8bd;--t3:#85888f;--ac:#ff4a3a;--ac2:#ffcc1a;--acbg:rgba(255,204,26,.13);--ok:#3ecf8e;--warn:#ffcc1a;--r:16px;--hd:64px;--disp:NeoDGM,Galmuri14,system-ui,sans-serif;--font:Galmuri14,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;font-size:14px}
-body{margin:0;background:var(--bg);color:var(--t1);font:14px/1.7 var(--font);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--t1);font:14px/1.7 var(--font);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:16px 16px}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-.glass{background:rgba(23,11,10,.72);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+.glass{background:rgba(32,33,36,.74);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
 .num{font-variant-numeric:tabular-nums}
 /* 헤더 */
 .hd{position:sticky;top:0;z-index:10;height:var(--hd);border-bottom:1px solid var(--line)}
@@ -73,7 +73,7 @@ h1,h2,h3,p{margin:0}
 .bd{font-size:14px;font-weight:400;line-height:1;padding:4px 7px;border-radius:6px}
 .bd.구식{color:var(--warn);background:rgba(255,204,26,.13)}.bd.불확실{color:var(--t2);background:rgba(255,255,255,.1)}
 .ib{display:none;padding:2px 16px 18px}
-.it.open{background:rgba(0,0,0,.18)}
+.it.open{background:#232427}
 .it.open .ib{display:block}.it.open .cv{transform:rotate(90deg)}.it.open .ih b{color:var(--ac2)}
 .ib dl{margin:0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px 10px;max-width:72ch}
 .ib dt{color:var(--t3);font-size:14px;font-weight:400;padding-top:2px}
@@ -81,12 +81,29 @@ h1,h2,h3,p{margin:0}
 .ib dd.c{color:var(--t2)}
 .note{margin-top:12px;font-size:14px;color:var(--warn)}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
-.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--ac2);color:#170b0a;font-family:var(--disp);font-weight:400;font-size:16px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--ac2);color:#202124;font-family:var(--disp);font-weight:400;font-size:16px;text-decoration:none}
 .btn.o{background:none;border:1px solid var(--line2);color:var(--t1)}
 .btn:hover{filter:brightness(1.1)}
 .more{width:100%;height:48px;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--t2)}
 .empty{padding:56px 0;text-align:center;color:var(--t3)}
 footer{color:var(--t3);font-size:14px;padding:0 4px 40px}
+
+/* 게임 버튼: 아래쪽 단단한 모서리, 누르면 내려감 */
+.btn,.toc button[aria-current=true],.chip,.back,.dv,.more{border-radius:8px;transition:transform .05s,box-shadow .05s}
+.btn{height:42px;box-shadow:0 4px 0 #a37f00,inset 0 2px 0 rgba(255,255,255,.45);margin-bottom:4px}
+.btn.o{background:#3a3c41;border:0;color:var(--t1);box-shadow:0 4px 0 #17181a,inset 0 2px 0 rgba(255,255,255,.14)}
+.btn:hover{filter:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a37f00,inset 0 2px 0 rgba(255,255,255,.45)}
+.btn.o:active{box-shadow:0 1px 0 #17181a,inset 0 2px 0 rgba(255,255,255,.14)}
+.toc button{border-radius:8px}
+.toc button[aria-current=true]{box-shadow:0 3px 0 #9a1f16,inset 0 2px 0 rgba(255,255,255,.3)}
+.chip,.back,.dv,.more{background:#303237;border:0;box-shadow:0 3px 0 #141516,inset 0 1px 0 rgba(255,255,255,.12)}
+.chip:hover,.back:hover,.dv:hover,.more:hover{background:#3a3c41}
+.chip:active,.back:active,.dv:active,.more:active{transform:translateY(2px);box-shadow:0 1px 0 #141516,inset 0 1px 0 rgba(255,255,255,.12)}
+.grid{gap:10px 8px}.quick{padding-bottom:8px}
+.seg{border-radius:8px;background:#17181a}.seg button{border-radius:6px}
+.seg button[aria-pressed=true]{background:#3a3c41;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.panel{border-radius:10px}.ic{border-radius:8px}#q{border-radius:8px}
 @media(min-width:960px){
  .wrap{padding:0 32px}.logo{width:188px;text-align:left}
  .intro{padding-top:44px}.intro h1{font-size:48px}
