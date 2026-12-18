@@ -16,7 +16,7 @@ button,input{font:inherit;color:inherit}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;color:var(--sub);padding:6px 12px;border-radius:99px}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--ac2)}
 .hero h1{margin:14px 0 6px;font-size:1.85rem;line-height:1.25;letter-spacing:-.02em;font-weight:750;text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--ac2)}
+
 .hero p{margin:0 0 6px;color:var(--sub);font-size:.95rem}
 .sticky{position:sticky;top:0;z-index:5;padding-top:14px;padding-bottom:10px}
 .search{position:relative;border-radius:16px}
@@ -75,16 +75,39 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 56px;color:var(--mute);font
  .card{padding:22px 24px}
 }
 @media(prefers-reduced-motion:no-preference){.card,.chip,.src a{transition:background .15s,border-color .15s,transform .15s}.card:hover{border-color:rgba(77,163,255,.6);transform:translateY(-1px)}}
+
+/* 카드 재설계: 상단 기종·상태 → 제목 → 원인 → 해결 패널 → 하단 원문 버튼 */
+.card{padding:0;overflow:hidden}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 0}
+.ch .l{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.mb{font-size:.78rem;font-weight:700;color:var(--ac);letter-spacing:.01em}
+.dot{width:3px;height:3px;border-radius:50%;background:var(--mute)}
+.sub2{font-size:.78rem;color:var(--sub)}
+.cb{padding:10px 18px 4px}
+.card h2{margin:0 0 10px;font-size:1.1rem;line-height:1.45}
+.cause{display:flex;gap:8px;margin:0 0 12px;font-size:.88rem;color:var(--sub)}
+.cause b{flex:none;color:var(--ink);font-weight:650}
+.fixp{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fixp b{display:block;margin-bottom:4px;font-size:.74rem;color:var(--sub);font-weight:650;letter-spacing:.05em}
+.fixp .fix{color:#e6e9f2}
+.warn{margin:12px 18px 0}
+.cf{display:flex;align-items:center;gap:10px;padding:14px 18px 16px}
+.cf .src{display:contents}
+.cf .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:10px;background:var(--ac);color:#06101c;font-size:.86rem;font-weight:700;text-decoration:none}
+.cf .btn.o{background:none;border:1px solid var(--line);color:var(--ink);font-weight:600}
+.cf small{margin-left:auto;color:var(--sub);font-size:.78rem}
+.more{margin:8px 0 0}
+@media(min-width:900px){.ch{padding:18px 24px 0}.cb{padding:12px 24px 6px}.cf{padding:16px 24px 20px}.warn{margin:12px 24px 0}.card h2{font-size:1.2rem}}
 </style></head><body>
-<header class="wrap hero"><span class="eyebrow glass"><i></i>무적풍화륜 카페 글 2026-12-18 기준</span>
-<h1>어떤 <em>증상</em>이 있나요?</h1><p>증상이나 기기 이름을 입력하면 카페에서 확인된 해결 방법과 원문을 찾아 줍니다.</p></header>
+<header class="wrap hero"><span class="eyebrow glass"><i></i>무적풍화륜 카페 · 2026-12-18</span>
+<h1>증상 검색</h1><p>카페 글 요약 · 원문 링크</p></header>
 <div class="wrap sticky"><div class="search glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-<input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" aria-label="증상 검색" placeholder="예: 검은 화면, 와이파이, 한글 깨짐"><button id="clr" aria-label="검색어 지우기">×</button></div>
+<input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" aria-label="증상 검색" placeholder="증상, 기기 검색"><button id="clr" aria-label="검색어 지우기">×</button></div>
 <div class="chips mob" id="mchips" aria-label="기종 선택"></div></div>
 <main class="wrap">
  <aside class="glass"><h3>기종</h3><div class="lst" id="mlist"></div><h3>종류</h3><div class="lst" id="klist"></div></aside>
  <section>
-  <div class="hint" id="hint"><p>많이 찾는 증상</p><div class="row" id="sug"></div></div>
+  <div class="hint" id="hint"><p>자주 검색</p><div class="row" id="sug"></div></div>
   <div class="bar"><div class="count" id="cnt"></div><div class="seg glass" role="group" aria-label="글 범위"><button id="vOk" aria-pressed="true">유효한 글</button><button id="vAll" aria-pressed="false">전체</button></div></div>
   <div id="list"></div>
  </section>
@@ -108,10 +131,10 @@ function filt(){let r=DATA.filter(d=>(S.all||d.valid=='유효')&&(!S.m||d.model=
 function chipHTML(){return `<button class="chip" aria-pressed="${!S.m}" data-m="">전체</button>`+models.slice(0,40).map(m=>`<button class="chip" aria-pressed="${S.m==m}" data-m="${esc(m)}">${esc(m)}</button>`).join('')}
 function sideHTML(){const c=cnt(d=>(S.all||d.valid=='유효')&&(!S.k||d.kind==S.k));return `<button aria-pressed="${!S.m}" data-m=""><b style="font-weight:inherit">전체</b></button>`+models.map(m=>`<button aria-pressed="${S.m==m}" data-m="${esc(m)}">${esc(m)}<span>${c[m]||0}</span></button>`).join('')}
 function kindHTML(){return `<button aria-pressed="${!S.k}" data-k="">전체</button>`+kinds.map(k=>`<button aria-pressed="${S.k==k}" data-k="${k}">${k}</button>`).join('')}
-function card(d){const long=d.fix.length>110||d.cause;return `<article class="card glass ${d.valid}"><div class="meta"><span class="pill m">${esc(d.model)}</span>${d.os?`<span class="pill">${esc(d.os)}</span>`:''}<span class="pill">${esc(d.kind)}</span><span class="st ${d.valid}"><i></i>${d.valid}</span></div><h2>${esc(d.symptom)}</h2>${d.cause?`<p class="cause">원인: ${esc(d.cause)}</p>`:''}<p class="fix">${esc(d.fix)}</p>${long?'<button class="more" data-more>자세히 보기</button>':''}${d.valid!='유효'?`<div class="warn">${d.valid=='구식'?'오래된 글이라 지금은 맞지 않을 수 있습니다.':'해결 여부가 확실하지 않습니다.'} 원문과 댓글을 확인하세요.</div>`:''}<div class="src">${d.posts.slice(0,4).map((p,i)=>`<a href="https://cafe.naver.com/moopung/${p}" target="_blank" rel="noopener">원문 ${i+1}</a>`).join('')}<small>${esc(d.date)}</small></div></article>`}
+function card(d){const long=d.fix.length>110;return `<article class="card glass ${d.valid}"><div class="ch"><div class="l"><span class="mb">${esc(d.model)}</span><i class="dot"></i><span class="sub2">${esc(d.kind)}${d.os?' · '+esc(d.os):''}</span></div><span class="st ${d.valid}"><i></i>${d.valid}</span></div><div class="cb"><h2>${esc(d.symptom)}</h2>${d.cause?`<p class="cause"><b>원인</b><span>${esc(d.cause)}</span></p>`:''}<div class="fixp"><b>해결</b><p class="fix">${esc(d.fix)}</p>${long?'<button class="more" data-more>자세히 보기</button>':''}</div></div>${d.valid!='유효'?`<div class="warn">${d.valid=='구식'?'오래된 글입니다.':'해결 여부 미확인입니다.'} 원문을 확인하세요.</div>`:''}<div class="cf">${d.posts.slice(0,2).map((p,i)=>`<a class="btn${i?' o':''}" href="https://cafe.naver.com/moopung/${p}" target="_blank" rel="noopener">${i?'원문 '+(i+1):'원문 보기'}</a>`).join('')}<small>${esc(d.date)}</small></div></article>`}
 function render(){const r=filt();$('cnt').innerHTML='<b>'+r.length+'</b>건';$('clr').style.display=S.q?'block':'none';$('hint').style.display=S.q?'none':'block';
  $('mchips').innerHTML=chipHTML();$('mlist').innerHTML=sideHTML();$('klist').innerHTML=kindHTML();$('vOk').setAttribute('aria-pressed',!S.all);$('vAll').setAttribute('aria-pressed',S.all);
- $('list').innerHTML=r.slice(0,S.n).map(card).join('')+(r.length>S.n?`<button class="chip next" data-next>더 보기 (${r.length-S.n}건)</button>`:'')||'<div class="empty">검색 결과가 없습니다.<br>다른 표현으로 검색하거나 "전체"를 눌러 보세요.</div>'}
+ $('list').innerHTML=r.slice(0,S.n).map(card).join('')+(r.length>S.n?`<button class="chip next" data-next>더 보기 (${r.length-S.n}건)</button>`:'')||'<div class="empty">검색 결과 없음</div>'}
 $('sug').innerHTML=SUG.map(s=>`<button class="chip" data-s="${s}">${s}</button>`).join('');
 $('q').addEventListener('input',e=>{S.q=e.target.value;S.n=30;render()});
 $('clr').onclick=()=>{S.q='';$('q').value='';render();$('q').focus()};
